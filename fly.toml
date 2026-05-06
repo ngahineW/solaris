@@ -1,0 +1,50 @@
+# fly.toml — Tirea sync + Hocuspocus + LLM proxy on Fly.io.
+# Run: `flyctl launch` once, then `flyctl deploy` for updates.
+# (Do NOT run those commands from this scaffold without explicit user direction.)
+
+app = "tirea-server"
+primary_region = "syd"   # change to your closest region; multi-region available via `flyctl regions add`
+
+[build]
+  dockerfile = "server/Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8787"
+  HOCUSPOCUS_PORT = "1234"
+  RP_ID = "tirea.app"
+  ORIGIN = "https://tirea.app"
+  AWS_REGION = "ap-southeast-2"
+
+# AWS credentials, DB URL, JWT secret, etc. live in Fly secrets:
+#   flyctl secrets set AWS_ACCESS_KEY_ID=...
+#   flyctl secrets set AWS_SECRET_ACCESS_KEY=...
+#   flyctl secrets set DATABASE_URL=postgres://...
+#   flyctl secrets set JWT_SECRET=...
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/health"
+
+[[services]]
+  internal_port = 1234
+  protocol = "tcp"
+
+  [[services.ports]]
+    port = 1234
+    handlers = ["tls"]
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  cpu_kind = "shared"

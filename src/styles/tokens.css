@@ -1,0 +1,199 @@
+/* ============================================================
+   Tirea Design System — colors, type, spacing, radii, shadows
+   Single source of truth. Imported once at app entry.
+   Ported from polaris-design-system/colors_and_type.css
+   ============================================================ */
+
+/* -------------------- Webfonts -------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Instrument+Serif:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* -------------------- Tokens (dark / canonical) -------------------- */
+:root {
+  /* Color — neutral ground */
+  --bg-0: oklch(0.14 0.018 268);
+  --bg-1: oklch(0.18 0.02 270);
+  --surface-1: oklch(0.215 0.022 270);
+  --surface-2: oklch(0.255 0.024 270);
+  --surface-hover: oklch(1 0 0 / 0.04);
+
+  /* Color — ink (text) */
+  --fg-1: oklch(0.96 0.005 270);
+  --fg-2: oklch(0.78 0.01 270);
+  --fg-3: oklch(0.58 0.012 270);
+  --fg-4: oklch(0.42 0.012 270);
+
+  /* Color — accent */
+  --accent-star: oklch(0.78 0.13 270);
+  --accent-star-soft: oklch(0.78 0.13 270 / 0.16);
+  --accent-star-ring: oklch(0.78 0.13 270 / 0.4);
+
+  /* Color — semantic (used sparingly, banners/toasts only) */
+  --semantic-warm: oklch(0.7 0.09 50);
+  --semantic-moss: oklch(0.7 0.08 150);
+
+  /* Color — divider */
+  --border: oklch(1 0 0 / 0.08);
+  --border-strong: oklch(1 0 0 / 0.14);
+
+  /* Type — families */
+  --font-display: 'Fraunces', 'Times New Roman', serif;
+  --font-body: 'Instrument Serif', 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Type — scale */
+  --t-display-1: clamp(48px, 7vw, 96px);
+  --t-display-2: clamp(36px, 5vw, 64px);
+  --t-h1: 40px;
+  --t-h2: 30px;
+  --t-h3: 22px;
+  --t-h4: 18px;
+  --t-body: 17px;
+  --t-body-sm: 15px;
+  --t-meta: 13px;
+  --t-micro: 11px;
+
+  /* Type — line-height */
+  --lh-display: 1.05;
+  --lh-heading: 1.2;
+  --lh-body: 1.55;
+  --lh-meta: 1.4;
+
+  /* Type — tracking */
+  --tr-display: -0.02em;
+  --tr-heading: -0.01em;
+  --tr-body: 0;
+  --tr-meta: 0.02em;
+
+  /* Spacing — 8pt base */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 40px;
+  --s-8: 48px;
+  --s-9: 64px;
+  --s-10: 80px;
+  --s-11: 96px;
+  --s-12: 128px;
+
+  /* Radius */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+
+  /* Shadow / elevation */
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.16), 0 8px 24px -8px rgb(0 0 0 / 0.32);
+  --shadow-floating: 0 2px 4px rgb(0 0 0 / 0.2), 0 16px 48px -12px rgb(0 0 0 / 0.4);
+  --inset-highlight: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --inset-highlight-strong: inset 0 1px 0 rgb(255 255 255 / 0.08);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --dur-slow: 360ms;
+  --dur-page: 220ms;
+
+  /* Layout */
+  --reading-max: 640px;
+  --content-max: 1100px;
+  --gutter-mobile: 24px;
+  --gutter-desktop: 56px;
+}
+
+/* -------------------- Light (Dawn) palette -------------------- */
+:root[data-theme='dawn'] {
+  --bg-0: oklch(0.985 0.005 80);
+  --bg-1: oklch(0.975 0.006 80);
+  --surface-1: oklch(1 0 0);
+  --surface-2: oklch(1 0 0);
+  --surface-hover: oklch(0 0 0 / 0.04);
+
+  --fg-1: oklch(0.18 0.018 268);
+  --fg-2: oklch(0.36 0.015 268);
+  --fg-3: oklch(0.52 0.012 268);
+  --fg-4: oklch(0.68 0.012 268);
+
+  --accent-star: oklch(0.5 0.16 270);
+  --accent-star-soft: oklch(0.5 0.16 270 / 0.1);
+  --accent-star-ring: oklch(0.5 0.16 270 / 0.35);
+
+  --border: oklch(0 0 0 / 0.08);
+  --border-strong: oklch(0 0 0 / 0.16);
+
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px -8px rgb(0 0 0 / 0.08);
+  --shadow-floating: 0 2px 4px rgb(0 0 0 / 0.06), 0 16px 48px -12px rgb(0 0 0 / 0.12);
+  --inset-highlight: none;
+  --inset-highlight-strong: none;
+}
+
+/* -------------------- Base reset -------------------- */
+* { box-sizing: border-box; }
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tr-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+a { color: inherit; }
+
+::selection { background: var(--accent-star-soft); color: var(--fg-1); }
+
+/* hide scrollbars where needed */
+.no-scrollbar::-webkit-scrollbar { width: 0; height: 0; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* -------------------- Type — semantic helpers -------------------- */
+.t-display-1 {
+  font-family: var(--font-display);
+  font-size: var(--t-display-1);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-display);
+  font-weight: 400;
+  font-variation-settings: 'opsz' 144;
+  margin: 0;
+}
+.t-display-2 {
+  font-family: var(--font-display);
+  font-size: var(--t-display-2);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-display);
+  font-weight: 400;
+  font-variation-settings: 'opsz' 96;
+  margin: 0;
+}
+.t-h1 { font-family: var(--font-display); font-size: var(--t-h1); line-height: var(--lh-heading); letter-spacing: var(--tr-heading); font-weight: 500; font-variation-settings: 'opsz' 72; margin: 0; }
+.t-h2 { font-family: var(--font-display); font-size: var(--t-h2); line-height: var(--lh-heading); letter-spacing: var(--tr-heading); font-weight: 500; font-variation-settings: 'opsz' 48; margin: 0; }
+.t-h3 { font-family: var(--font-display); font-size: var(--t-h3); line-height: var(--lh-heading); letter-spacing: var(--tr-heading); font-weight: 500; margin: 0; }
+.t-h4 { font-family: var(--font-display); font-size: var(--t-h4); line-height: var(--lh-heading); font-weight: 500; margin: 0; }
+.t-body { font-family: var(--font-body); font-size: var(--t-body); line-height: var(--lh-body); margin: 0; }
+.t-body-sm { font-family: var(--font-body); font-size: var(--t-body-sm); line-height: var(--lh-body); }
+.t-meta { font-family: var(--font-mono); font-size: var(--t-meta); line-height: var(--lh-meta); letter-spacing: var(--tr-meta); color: var(--fg-3); font-weight: 400; }
+.t-micro { font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-3); }
+
+/* -------------------- Motion -------------------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn var(--dur-page) var(--ease-out); }
+
+/* -------------------- Focus ring (universal) -------------------- */
+:focus-visible {
+  outline: 2px solid var(--accent-star-ring);
+  outline-offset: 2px;
+}
+button { font: inherit; }

@@ -1,0 +1,33 @@
+# wrangler.toml — alternative Cloudflare Workers target for the
+# stateless HTTP endpoints (auth + sync + LLM proxy).
+#
+# Hocuspocus needs a long-running process and is NOT runnable on
+# Workers — that part stays on Fly.io / a Node host. Use this only
+# if splitting HTTP and WebSocket between two providers.
+#
+# Run: `wrangler deploy` (do NOT execute from scaffold without direction).
+
+name = "tirea-server"
+main = "server/src/index.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 database for encrypted blob storage.
+[[d1_databases]]
+binding = "DB"
+database_name = "tirea-blobs"
+database_id = "REPLACE-WITH-D1-ID"
+
+# R2 bucket for large encrypted attachments (future use).
+[[r2_buckets]]
+binding = "BLOBS"
+bucket_name = "tirea-blobs"
+
+[vars]
+RP_ID = "tirea.app"
+ORIGIN = "https://tirea.app"
+
+# Secrets via `wrangler secret put`:
+#   wrangler secret put AWS_ACCESS_KEY_ID
+#   wrangler secret put AWS_SECRET_ACCESS_KEY
+#   wrangler secret put JWT_SECRET
